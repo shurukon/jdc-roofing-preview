@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JDC Roofing Ltd | Liverpool &amp; Nationwide Roofing &amp; Drone Surveys</title>
+  <meta name="description" content="Founded in 2009 by Joseph Daniel Cannon. Domestic and commercial roofing services plus aerial drone roof surveys across Liverpool, Sefton, and nationwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #EAE7E1;
+      --paper: #F7F5F1;
+      --slate: #1C232B;
+      --slate-2: #28323D;
+      --muted: #565F68;
+      --copper: #8E5B3E;
+      --copper-light: #B37754;
+      --rule: rgba(28, 35, 43, 0.14);
+      --rule-light: rgba(234, 231, 225, 0.18);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --scroll-p: 0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--stone);
+      color: var(--slate);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Global reading hairline */
+    .rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2.5px;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .rail::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--copper-light);
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-p));
+      will-change: transform;
+    }
+
+    /* Editorial Header */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: calc(16px + env(safe-area-inset-top)) 26px 16px;
+      transition: background-color 280ms ease, border-color 280ms ease, padding 280ms ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(28, 35, 43, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--rule-light);
+      padding: calc(11px + env(safe-area-inset-top)) 26px 11px;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.05; color: #F7F5F1; }
+    .brand-main { font-family: var(--font-serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 245, 241, 0.72); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: rgba(247, 245, 241, 0.88); font-size: 13px; font-weight: 500; }
+    .nav-links a { transition: color 200ms ease; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--copper);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 200ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--copper-light); transform: translateY(-1px); }
+    .mobile-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 245, 241, 0.34);
+      background: rgba(28, 35, 43, 0.62);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* ACT 1: Dimensional Multi-Plane Parallax Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 108px 26px 48px;
+      background: var(--slate);
+      color: #F7F5F1;
+      overflow: hidden;
+      --sc-p: 0;
+    }
+    .hero-media {
+      position: absolute;
+      inset: -4% 0;
+      z-index: 0;
+      overflow: hidden;
+      transform: translate3d(0, calc(var(--sc-p) * 62px), 0) scale(calc(1 + var(--sc-p) * 0.09));
+      will-change: transform;
+    }
+    .hero-media picture,
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(28, 35, 43, 0.62) 0%, rgba(28, 35, 43, 0.24) 42%, rgba(28, 35, 43, 0.88) 82%, rgba(28, 35, 43, 0.97) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      transform: translate3d(0, calc(var(--sc-p) * -40px), 0);
+      opacity: calc(1 - var(--sc-p) * 0.65);
+      will-change: transform, opacity;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #DFB195;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, min(5.4vw, 8vh), 5.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      max-width: 880px;
+    }
+    .hero h1 em { font-style: italic; color: #E3BCA3; }
+    .hero-lead {
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: rgba(247, 245, 241, 0.88);
+      max-width: 610px;
+      margin: 0 0 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--copper);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 14px;
+      border: 0;
+      min-height: 48px;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+    .btn-primary:hover { background: var(--copper-light); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(247, 245, 241, 0.08);
+      border: 1px solid rgba(247, 245, 241, 0.36);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 14px;
+      min-height: 48px;
+      backdrop-filter: blur(8px);
+      transition: background-color 200ms ease;
+    }
+    .btn-ghost:hover { background: rgba(247, 245, 241, 0.16); }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid rgba(247, 245, 241, 0.24);
+      padding-top: 18px;
+      gap: 16px;
+    }
+    .meta-cell span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247, 245, 241, 0.65); }
+    .meta-cell strong { font-family: var(--font-serif); font-size: 20px; font-weight: 600; }
+
+    /* Section Shell */
+    section { padding: 88px 26px; }
+    .container { max-width: 1220px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    .section-sub { color: var(--muted); max-width: 640px; margin: 0; font-size: 1rem; }
+
+    /* ACT 2 (ENGINEERED PEAK): Optical Iris Drone Aperture + Interactive Hotspots */
+    .drone-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      --sc-p: 0;
+    }
+    .drone-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .drone-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slate);
+      box-shadow: 0 22px 54px rgba(28, 35, 43, 0.18);
+      aspect-ratio: 16 / 10;
+      clip-path: inset(
+        calc(max(0, 0.45 - var(--sc-p)) * 18%)
+        calc(max(0, 0.45 - var(--sc-p)) * 14%)
+        calc(max(0, 0.45 - var(--sc-p)) * 18%)
+        calc(max(0, 0.45 - var(--sc-p)) * 14%)
+        round calc(16px + max(0, 0.45 - var(--sc-p)) * 44px)
+      );
+      will-change: clip-path;
+    }
+    .drone-frame picture,
+    .drone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(calc(1.06 - var(--sc-p) * 0.06));
+      will-change: transform;
+    }
+    .hud-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(28, 35, 43, 0.84);
+      color: #F7F5F1;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .hotspot {
+      position: absolute;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: rgba(142, 91, 62, 0.92);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      transition: transform 200ms ease, background-color 200ms ease;
+      box-shadow: 0 0 0 7px rgba(142, 91, 62, 0.28);
+    }
+    .hotspot:hover, .hotspot.active {
+      transform: translate(-50%, -50%) scale(1.16);
+      background: var(--slate);
+    }
+    .hotspot-panel {
+      background: var(--slate);
+      color: #F7F5F1;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+    .pin-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E3BCA3;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hotspot-panel h3 { font-family: var(--font-serif); font-size: 28px; margin: 0 0 12px; line-height: 1.1; }
+    .hotspot-panel p { color: rgba(247, 245, 241, 0.84); font-size: 14px; margin: 0 0 22px; }
+    .pin-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pin-btn {
+      padding: 12px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--rule-light);
+      background: rgba(255,255,255,0.05);
+      color: #F7F5F1;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .pin-btn.active { background: var(--copper); border-color: var(--copper); }
+
+    /* ACT 3: Domestic vs Commercial Toggle */
+    .services-section { background: var(--stone); }
+    .toggle-bar {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px;
+      margin: 26px 0 34px;
+    }
+    .mode-btn {
+      padding: 11px 22px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .mode-btn.active { background: var(--slate); color: #FFFFFF; }
+    .service-showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .service-media { position: relative; min-height: 360px; background: var(--slate); }
+    .service-media picture, .service-media img { width: 100%; height: 100%; object-fit: cover; }
+    .service-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .service-body h3 { font-family: var(--font-serif); font-size: 32px; margin: 0 0 12px; line-height: 1.08; }
+    .service-body p { color: var(--muted); margin: 0 0 20px; }
+    .service-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+    .service-list li {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .service-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--copper); flex-shrink: 0; }
+
+    /* ACT 4: Heritage Monograph with Sticky-Stack Fact Cards */
+    .heritage-section { background: var(--slate); color: #F7F5F1; }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .heritage-sticky { position: sticky; top: 112px; }
+    .heritage-section .section-title { color: #F7F5F1; }
+    .heritage-text { color: rgba(247, 245, 241, 0.84); font-size: 1rem; margin: 0 0 22px; }
+    .trustpilot-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 188, 163, 0.45);
+      color: #E3BCA3;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 200ms ease;
+    }
+    .trustpilot-link:hover { background: rgba(227, 188, 163, 0.14); }
+    .heritage-stack { display: grid; gap: 16px; }
+    .fact-card {
+      position: sticky;
+      top: calc(108px + var(--idx, 0) * 16px);
+      border: 1px solid var(--rule-light);
+      border-radius: 12px;
+      padding: 26px;
+      background: #232C36;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+    }
+    .fact-card:nth-child(2) { background: #29333E; }
+    .fact-card:nth-child(3) { background: #303C49; }
+    .fact-card:nth-child(4) { background: #374554; }
+    .fact-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E3BCA3;
+      margin-bottom: 6px;
+    }
+    .fact-card strong { font-family: var(--font-serif); font-size: 26px; color: #F7F5F1; }
+    .fact-card p { margin: 6px 0 0; font-size: 13px; color: rgba(247, 245, 241, 0.78); }
+
+    /* ACT 5: Commitment Workbench (GBP Estimator & Contact) */
+    .estimator-section { background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .estimator-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; margin-top: 34px; align-items: start; }
+    .est-card { background: var(--stone); border: 1px solid var(--rule); border-radius: 14px; padding: 28px; }
+    .est-group { margin-bottom: 22px; }
+    .est-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 10px;
+    }
+    .est-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .est-btn {
+      padding: 12px;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .est-btn.active { background: var(--slate); border-color: var(--slate); color: #FFFFFF; }
+    .est-output { background: var(--slate); color: #F7F5F1; border-radius: 14px; padding: 32px; }
+    .est-price { font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3rem); color: #E3BCA3; margin: 6px 0 12px; line-height: 1.05; }
+    .est-disclaimer { font-size: 13px; color: rgba(247, 245, 241, 0.78); margin: 0 0 22px; }
+
+    .contact-section { background: var(--stone); }
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; margin-top: 34px; align-items: start; }
+    .contact-list { display: grid; gap: 12px; }
+    .c-item { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 22px; }
+    .c-item span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); margin-bottom: 4px; }
+    .c-item a, .c-item strong { font-size: 17px; font-weight: 700; color: var(--slate); }
+    .c-form { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 30px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--slate); }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--slate);
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--copper); }
+    .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 13px; display: none; }
+    .form-status.ok { display: block; background: #EAF4EC; color: #1F5130; border: 1px solid #C2DEC8; }
+
+    footer {
+      background: var(--slate);
+      color: rgba(247, 245, 241, 0.72);
+      padding: 38px 26px calc(38px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--rule-light);
+    }
+    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; }
+
+    /* Sticky Mobile Action Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 110;
+      background: rgba(28, 35, 43, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 6px;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 6px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    }
+    .mobile-dock a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .mobile-dock a.dock-primary { background: var(--copper); }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 600ms var(--ease-out-expo), transform 600ms var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--slate);
+      color: #F7F5F1;
+      padding: calc(24px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule-light); padding-bottom: 16px; }
+    .drawer-links { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-serif); font-size: 30px; }
+
+    @media (max-width: 1024px) {
+      .drone-layout, .service-showcase, .heritage-grid, .estimator-grid, .contact-grid { grid-template-columns: 1fr; }
+      .heritage-sticky, .fact-card { position: static; }
+      .drone-frame { aspect-ratio: 4 / 5; max-height: 500px; clip-path: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero { padding: 92px 20px 38px; }
+      .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-row, .est-choices { grid-template-columns: 1fr; }
+      section { padding: 60px 20px; }
+      .mobile-dock { display: grid; }
+      footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+      .pin-buttons {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        gap: 8px;
+      }
+      .pin-btn { flex: 0 0 auto; white-space: nowrap; }
+    }
+    @media (max-height: 680px) {
+      .hero { padding-top: 82px; padding-bottom: 24px; }
+      .hero h1 { font-size: clamp(2rem, 7vh, 3.2rem); margin-bottom: 10px; }
+      .hero-lead { margin-bottom: 14px; font-size: 0.96rem; }
+      .hero-actions { margin-bottom: 16px; }
+      .hero-meta { padding-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-media, .hero-inner, .drone-frame img { transform: none; opacity: 1; }
+      .drone-frame { clip-path: none; }
+      .heritage-sticky, .fact-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="JDC Roofing Ltd Home">
+        <span class="brand-main">JDC Roofing Ltd</span>
+        <span class="brand-sub">Sefton &amp; Liverpool · Est. 2009</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#drone-survey">Drone Surveys</a>
+        <a href="#services">Services</a>
+        <a href="#heritage">About</a>
+        <a href="#estimator">Estimate</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="tel:07590488064" class="header-cta">07590 488 064</a>
+      <button class="mobile-toggle" id="menuOpen" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="brand-main">JDC Roofing Ltd</span>
+      <button class="mobile-toggle" style="display:inline-flex" id="menuClose" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="#drone-survey" class="drawer-link">Drone Surveys</a>
+      <a href="#services" class="drawer-link">Services</a>
+      <a href="#heritage" class="drawer-link">About</a>
+      <a href="#estimator" class="drawer-link">Estimate</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+    </div>
+    <a href="tel:07590488064" class="btn-primary" style="margin-top:auto">Call 07590 488 064</a>
+  </div>
+
+  <main id="top">
+    <!-- ACT 1: Multi-Plane Parallax Hero -->
+    <section class="hero" data-scroll-stage="hero" aria-label="Hero">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/hero-m.jpg" />
+          <img src="assets/hero.jpg" alt="Victorian Welsh slate roof with copper gutters and chimney craftsmanship" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <span class="hero-eyebrow">Liverpool · Sefton · Nationwide UK</span>
+        <h1>Traditional Slate Craft, <em>Modern Drone Precision</em></h1>
+        <p class="hero-lead">Domestic and commercial roofing services alongside aerial drone roof surveys, trusted across Merseyside and nationwide since 2009.</p>
+        <div class="hero-actions">
+          <a href="#drone-survey" class="btn-primary">Explore Drone Survey</a>
+          <a href="tel:07590488064" class="btn-ghost">Call 07590 488 064</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-cell"><span>Established</span><strong>2009</strong></div>
+          <div class="meta-cell"><span>Base</span><strong>Sefton &amp; Liverpool</strong></div>
+          <div class="meta-cell"><span>Coverage</span><strong>Nationwide UK</strong></div>
+          <div class="meta-cell"><span>Specialty</span><strong>Roofing &amp; Drone</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2 (ENGINEERED PEAK): Optical Iris Drone Aperture + Hotspots -->
+    <section class="drone-section" id="drone-survey" data-scroll-stage="aperture">
+      <div class="container">
+        <h2 class="section-title">See Every Slate Before Scaffolding Goes Up</h2>
+        <p class="section-sub">Select any inspection pin on the aerial roof view below to see what our drone surveys capture without disruptive early access costs.</p>
+
+        <div class="drone-layout">
+          <div class="drone-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/drone-m.jpg" />
+              <img src="assets/drone.jpg" alt="Aerial drone survey view over British rooftops in Sefton and Merseyside" loading="lazy" />
+            </picture>
+            <span class="hud-tag">AERIAL SURVEY · MERSEYSIDE</span>
+            <button type="button" class="hotspot active" style="top:34%;left:44%" data-pin="ridge" aria-label="Inspect ridge line">1</button>
+            <button type="button" class="hotspot" style="top:48%;left:62%" data-pin="chimney" aria-label="Inspect chimney flashing">2</button>
+            <button type="button" class="hotspot" style="top:62%;left:36%" data-pin="slate" aria-label="Inspect slate pitch">3</button>
+            <button type="button" class="hotspot" style="top:70%;left:68%" data-pin="gutter" aria-label="Inspect valleys and gutters">4</button>
+          </div>
+
+          <div class="hotspot-panel">
+            <div>
+              <span class="pin-label" id="pinTag">RIDGE &amp; HIP LINE</span>
+              <h3 id="pinTitle">Ridge Tiles &amp; Leadwork</h3>
+              <p id="pinDesc">High-resolution overhead framing highlights cracked mortar beds, lifted ridge tiles, and weathered lead junctions along the roofline before water ingress spreads.</p>
+
+              <div class="pin-buttons" role="tablist" aria-label="Inspection Hotspots">
+                <button type="button" class="pin-btn active" data-pin="ridge">1. Ridge Line</button>
+                <button type="button" class="pin-btn" data-pin="chimney">2. Chimney Stack</button>
+                <button type="button" class="pin-btn" data-pin="slate">3. Slate Pitch</button>
+                <button type="button" class="pin-btn" data-pin="gutter">4. Valleys &amp; Gutters</button>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-primary" style="width:100%">Book a Drone Inspection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: Domestic vs Commercial Toggle -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <h2 class="section-title">Built for Homes &amp; Larger Roofs</h2>
+        <p class="section-sub">Switch between residential properties and commercial roof portfolios to review how we approach each scope.</p>
+
+        <div class="toggle-bar" role="tablist" aria-label="Roofing Sector">
+          <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="domestic">Domestic Roofing</button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="commercial">Commercial Roofing</button>
+        </div>
+
+        <div class="service-showcase reveal">
+          <div class="service-media">
+            <picture>
+              <source id="svcSource" media="(max-width: 768px)" srcset="assets/hero-m.jpg" />
+              <img id="svcImg" src="assets/hero.jpg" alt="Domestic slate roof craft" loading="lazy" />
+            </picture>
+          </div>
+          <div class="service-body">
+            <span class="eyebrow" id="svcTag">HOMEOWNERS &amp; LANDLORDS</span>
+            <h3 id="svcTitle">Slate, Tile &amp; Heritage Roof Repairs</h3>
+            <p id="svcDesc">From slipped slates and chimney repointing to complete domestic re-roofs, work is documented clearly so you know the exact condition of your roof.</p>
+            <ul class="service-list" id="svcList">
+              <li>Natural slate and pitched tile repairs and replacements</li>
+              <li>Chimney flashing, leadwork, and ridge mortar renewal</li>
+              <li>Pre-purchase and storm-damage drone photo reports</li>
+            </ul>
+            <a href="#estimator" class="btn-primary" style="align-self:flex-start">Estimate Your Scope</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: Heritage Monograph with Sticky-Stack Fact Cards -->
+    <section class="heritage-section" id="heritage">
+      <div class="container">
+        <div class="heritage-grid">
+          <div class="heritage-sticky">
+            <h2 class="section-title">Led by Joseph Daniel Cannon</h2>
+            <p class="heritage-text">Founded in 2009, JDC Roofing Ltd brings practical roofing workmanship together with modern aerial drone inspection technology. Based in Sefton and Liverpool, the team supports both local homeowners and nationwide commercial sites.</p>
+            <a href="https://www.trustpilot.com/review/jdcroofingltd.co.uk" target="_blank" rel="noopener noreferrer" class="trustpilot-link">Read Verified Trustpilot Reviews &rarr;</a>
+          </div>
+
+          <div class="heritage-stack">
+            <div class="fact-card" style="--idx:0">
+              <span>Founded</span>
+              <strong>2009</strong>
+              <p>Established track record serving residential streets and commercial sites across Merseyside and beyond.</p>
+            </div>
+            <div class="fact-card" style="--idx:1">
+              <span>Director</span>
+              <strong>Joseph Daniel Cannon</strong>
+              <p>Direct accountability from initial roof inspection through completed repair or replacement.</p>
+            </div>
+            <div class="fact-card" style="--idx:2">
+              <span>Home Base</span>
+              <strong>Sefton &amp; Liverpool</strong>
+              <p>Rapid local response for coastal winds, heritage slate repairs, and chimney flashing work.</p>
+            </div>
+            <div class="fact-card" style="--idx:3">
+              <span>Service Area</span>
+              <strong>Nationwide UK</strong>
+              <p>Scheduled commercial roofing and aerial drone survey coverage across the United Kingdom.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: Commitment Workbench (GBP Estimator & Contact) -->
+    <section class="estimator-section" id="estimator">
+      <div class="container">
+        <h2 class="section-title">Survey &amp; Roofing Scope Estimator</h2>
+        <p class="section-sub">Choose your property type and service goal to prepare a clear starting brief for your quote.</p>
+
+        <div class="estimator-grid reveal">
+          <div class="est-card">
+            <div class="est-group">
+              <span class="est-label">1. Property Type</span>
+              <div class="est-choices" id="propChoices">
+                <button type="button" class="est-btn active" data-val="domestic">Domestic Home</button>
+                <button type="button" class="est-btn" data-val="commercial">Commercial Site</button>
+              </div>
+            </div>
+            <div class="est-group" style="margin-bottom:0">
+              <span class="est-label">2. Service Required</span>
+              <div class="est-choices" id="jobChoices">
+                <button type="button" class="est-btn active" data-val="drone">Drone Roof Survey</button>
+                <button type="button" class="est-btn" data-val="repair">Targeted Roof Repair</button>
+                <button type="button" class="est-btn" data-val="flat">Flat / Commercial Roof</button>
+                <button type="button" class="est-btn" data-val="reroof">Full Re-Roof Assessment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="est-output">
+            <span class="pin-label">Indicative UK Guide</span>
+            <div class="est-price" id="estRange">&pound;195 &ndash; &pound;350</div>
+            <p class="est-disclaimer" id="estNote">Typical aerial drone roof survey with high-resolution imagery. Final pricing is confirmed after checking location, roof access, and exact scope.</p>
+            <button type="button" class="btn-primary" style="width:100%" id="applyEstBtn">Send Brief to Quote Form</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Request a Quote or Survey</h2>
+        <p class="section-sub">Speak directly with JDC Roofing Ltd for domestic repairs, commercial roofing, or drone roof inspections.</p>
+
+        <div class="contact-grid reveal">
+          <div class="contact-list">
+            <div class="c-item"><span>Telephone</span><a href="tel:07590488064">07590488064</a></div>
+            <div class="c-item"><span>Email</span><a href="mailto:info@jdcroofingltd.co.uk">info@jdcroofingltd.co.uk</a></div>
+            <div class="c-item"><span>Location</span><strong>Sefton / Liverpool, UK (Nationwide Service)</strong></div>
+            <div class="c-item"><span>Reviews</span><a href="https://www.trustpilot.com/review/jdcroofingltd.co.uk" target="_blank" rel="noopener noreferrer">Trustpilot Profile &rarr;</a></div>
+          </div>
+
+          <form class="c-form" id="quoteForm">
+            <div class="form-row">
+              <div class="field"><label for="qName">Full Name *</label><input id="qName" type="text" required placeholder="Your name" /></div>
+              <div class="field"><label for="qPhone">Phone Number</label><input id="qPhone" type="tel" placeholder="07..." /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="qEmail">Email *</label><input id="qEmail" type="email" required placeholder="you@example.co.uk" /></div>
+              <div class="field"><label for="qPostcode">Postcode / Area</label><input id="qPostcode" type="text" placeholder="e.g. L22 / Liverpool" /></div>
+            </div>
+            <div class="field">
+              <label for="qDetails">Project Details</label>
+              <textarea id="qDetails" rows="4" placeholder="Describe the roof issue, property type, or drone survey request..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%">Prepare Email Enquiry</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 JDC Roofing Ltd. Founded 2009 by Joseph Daniel Cannon.</span>
+      <span><a href="mailto:info@jdcroofingltd.co.uk">info@jdcroofingltd.co.uk</a> | <a href="tel:07590488064">07590488064</a></span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Action Dock -->
+  <nav class="mobile-dock" aria-label="Quick Actions">
+    <a href="tel:07590488064">Call</a>
+    <a href="#drone-survey" class="dock-primary">Drone Survey</a>
+    <a href="#contact">Quote</a>
+  </nav>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const root = document.documentElement;
+      const stages = document.querySelectorAll('[data-scroll-stage]');
+      let ticking = false;
+
+      function updateScroll() {
+        const vh = window.innerHeight || 1;
+        const docH = document.documentElement.scrollHeight - vh;
+        const gp = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        root.style.setProperty('--scroll-p', gp.toFixed(4));
+        header.classList.toggle('scrolled', window.scrollY > 40);
+
+        stages.forEach((stage) => {
+          const rect = stage.getBoundingClientRect();
+          const kind = stage.dataset.scrollStage;
+          let p = 0;
+          if (kind === 'hero') {
+            p = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * 0.85)));
+          } else {
+            p = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 1.15)));
+          }
+          stage.style.setProperty('--sc-p', p.toFixed(4));
+        });
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScroll();
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuOpen').addEventListener('click', () => {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      });
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('menuClose').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', closeDrawer));
+
+      // Drone hotspot pins
+      const pins = {
+        ridge: {
+          tag: 'RIDGE & HIP LINE',
+          title: 'Ridge Tiles & Leadwork',
+          desc: 'High-resolution overhead framing highlights cracked mortar beds, lifted ridge tiles, and weathered lead junctions along the roofline before water ingress spreads.'
+        },
+        chimney: {
+          tag: 'CHIMNEY STACK',
+          title: 'Flashing & Flaunching',
+          desc: 'Close-range aerial angles inspect chimney pots, cracked flaunching, pointing deterioration, and lead step flashing without erecting scaffold first.'
+        },
+        slate: {
+          tag: 'PITCHED ELEVATION',
+          title: 'Slipped or Cracked Slates',
+          desc: 'Pinpoints missing slates, nail sickness, and moss build-up across steep pitches and hard-to-reach rear elevations.'
+        },
+        gutter: {
+          tag: 'DRAINAGE CHANNELS',
+          title: 'Valleys & Box Gutters',
+          desc: 'Reveals blocked gullies, standing water on adjoining flat roofs, and worn valley linings before heavy coastal rainfall causes internal leaks.'
+        }
+      };
+      function selectPin(key) {
+        const d = pins[key];
+        document.getElementById('pinTag').textContent = d.tag;
+        document.getElementById('pinTitle').textContent = d.title;
+        document.getElementById('pinDesc').textContent = d.desc;
+        document.querySelectorAll('.hotspot, .pin-btn').forEach((el) => {
+          el.classList.toggle('active', el.dataset.pin === key);
+        });
+      }
+      document.querySelectorAll('.hotspot, .pin-btn').forEach((el) => {
+        el.addEventListener('click', () => selectPin(el.dataset.pin));
+      });
+
+      // Domestic vs Commercial toggle
+      const modes = {
+        domestic: {
+          img: 'assets/hero.jpg',
+          mobile: 'assets/hero-m.jpg',
+          tag: 'HOMEOWNERS & LANDLORDS',
+          title: 'Slate, Tile & Heritage Roof Repairs',
+          desc: 'From slipped slates and chimney repointing to complete domestic re-roofs, work is documented clearly so you know the exact condition of your roof.',
+          items: ['Natural slate and pitched tile repairs and replacements', 'Chimney flashing, leadwork, and ridge mortar renewal', 'Pre-purchase and storm-damage drone photo reports']
+        },
+        commercial: {
+          img: 'assets/commercial.jpg',
+          mobile: 'assets/commercial-m.jpg',
+          tag: 'COMMERCIAL & INDUSTRIAL SITES',
+          title: 'Nationwide Flat & Large-Span Roofing',
+          desc: 'Planned inspections, membrane repairs, and scheduled maintenance for warehouses, retail buildings, and commercial estates across the UK.',
+          items: ['Flat roof condition checks and drone mapping', 'Leak tracing around rooflights, vents, and parapets', 'Nationwide commercial call-out and repair capability']
+        }
+      };
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const m = modes[btn.dataset.mode];
+          document.getElementById('svcSource').srcset = m.mobile;
+          document.getElementById('svcImg').src = m.img;
+          document.getElementById('svcTag').textContent = m.tag;
+          document.getElementById('svcTitle').textContent = m.title;
+          document.getElementById('svcDesc').textContent = m.desc;
+          document.getElementById('svcList').innerHTML = m.items.map((i) => '<li>' + i + '</li>').join('');
+        });
+      });
+
+      // Estimator
+      const estState = { prop: 'domestic', job: 'drone' };
+      const matrix = {
+        domestic: {
+          drone: ['\u00A3195 \u2013 \u00A3350', 'Typical aerial drone roof survey with high-resolution imagery. Final price confirmed after checking postcode and access.'],
+          repair: ['\u00A3250 \u2013 \u00A31,200', 'Indicative guide for targeted slate, ridge, or flashing repairs. Exact quote follows visual or drone inspection.'],
+          flat: ['\u00A3850 \u2013 \u00A32,800', 'Indicative guide for domestic flat roof sections (dormers, extensions, or garages).'],
+          reroof: ['Survey First', 'Full re-roofing depends on slate/tile spec, pitch, and scaffolding. Start with a drone assessment for a written breakdown.']
+        },
+        commercial: {
+          drone: ['\u00A3350 \u2013 \u00A3850', 'Commercial aerial inspection scaled by total roof area, multi-elevation capture, and site risk requirements.'],
+          repair: ['\u00A3600 \u2013 \u00A33,500', 'Targeted commercial leak tracing, flashing, and sheet or membrane repair subject to site survey.'],
+          flat: ['On Inspection', 'Large-span flat roof scopes are quoted after aerial/site measurement and drainage inspection.'],
+          reroof: ['On Inspection', 'Full commercial refurbishment and replacement quotations follow a detailed roof condition survey.']
+        }
+      };
+      function bindEst(id, key) {
+        const g = document.getElementById(id);
+        g.querySelectorAll('.est-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            g.querySelectorAll('.est-btn').forEach((x) => x.classList.remove('active'));
+            b.classList.add('active');
+            estState[key] = b.dataset.val;
+            const [price, note] = matrix[estState.prop][estState.job];
+            document.getElementById('estRange').textContent = price;
+            document.getElementById('estNote').textContent = note;
+          });
+        });
+      }
+      bindEst('propChoices', 'prop');
+      bindEst('jobChoices', 'job');
+
+      document.getElementById('applyEstBtn').addEventListener('click', () => {
+        const labels = { drone: 'Drone Roof Survey', repair: 'Targeted Roof Repair', flat: 'Flat / Commercial Roof', reroof: 'Full Re-Roof Assessment' };
+        document.getElementById('qDetails').value =
+          'Property Type: ' + (estState.prop === 'domestic' ? 'Domestic Home' : 'Commercial Site') +
+          '\nService: ' + labels[estState.job] +
+          '\nIndicative Guide Seen: ' + document.getElementById('estRange').textContent + '\nNotes: ';
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('qName').focus(), 450);
+      });
+
+      document.getElementById('quoteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('qName').value.trim();
+        const phone = document.getElementById('qPhone').value.trim();
+        const email = document.getElementById('qEmail').value.trim();
+        const postcode = document.getElementById('qPostcode').value.trim();
+        const details = document.getElementById('qDetails').value.trim();
+        const subject = encodeURIComponent('Roofing Enquiry: ' + (postcode || name));
+        const body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nPostcode: ' + postcode + '\n\n' + details);
+        const status = document.getElementById('formStatus');
+        status.className = 'form-status ok';
+        status.innerHTML = 'Enquiry ready. <a href="mailto:info@jdcroofingltd.co.uk?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;font-weight:700">Click here to open your email client</a> or call <strong>07590488064</strong>.';
+      });
+    })();
+  </script>
+</body>
+</html>
